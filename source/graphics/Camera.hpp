@@ -65,8 +65,6 @@ namespace graphics
 
         [[nodiscard]] constexpr glm::mat4 ViewMatrix() const noexcept
         {
-            // View Matrix transforms from world space to camera space
-            // It is the transpose of the rotation part (since orthonormal) combined with translation
             const glm::vec4 column_1{ Right.x, Up.x, Back.x, 0.0f };
             const glm::vec4 column_2{ Right.y, Up.y, Back.y, 0.0f };
             const glm::vec4 column_3{ Right.z, Up.z, Back.z, 0.0f };
@@ -76,8 +74,6 @@ namespace graphics
 
         [[nodiscard]] constexpr glm::mat4 ToWorldMatrix() const noexcept
         {
-            // Inverse of the View Matrix (camera space to world space)
-            // Since the rotation part is orthonormal, its inverse is its transpose
             const glm::vec4 column_1{ Right.x, Right.y, Right.z, 0.0f };
             const glm::vec4 column_2{ Up.x, Up.y, Up.z, 0.0f };
             const glm::vec4 column_3{ Back.x, Back.y, Back.z, 0.0f };
